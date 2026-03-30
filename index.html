@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Dea 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+
+<style>body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #7ecbff, #c6ecff, #ffd1dc, #ffe5b4);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  overflow: hidden;
+  font-family: 'Nunito', sans-serif;
+  text-align: center;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#opening {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #7ecbff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  font-family: 'Cormorant Garamond', serif;
+  z-index: 999;
+  animation: fadeOut 2s ease forwards;
+  animation-delay: 2s;
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+button {
+  padding: 15px 30px;
+  border-radius: 30px;
+  border: none;
+  font-size: 18px;
+  background: rgba(255,255,255,0.3);
+}
+
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.box {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.2);
+  transition: opacity 1s ease, transform 1s ease;
+  box-shadow: 0 0 30px rgba(255,255,255,0.5);
+}
+
+#photo {
+  position: absolute;
+  bottom: -2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  border-radius: 20px;
+  opacity: 0;
+  transition: 2s;
+}
+
+.fall {
+  position: absolute;
+  font-size: 50px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<div id="opening">Untuk dea sayangkuu tercintaa💙</div>
+
+<!-- STEP 1 -->
+<div id="step1" class="center">
+  <button onclick="start()">Klik Aku 💙</button>
+</div>
+
+<!-- UCAPAN -->
+<div id="ucapan" class="box" style="display:none;">
+  <h1>Happy 18th Birthday Sayang 💙</h1>
+  <div id="text"></div>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="center" style="display:none;">
+  <button onclick="next()">Klik lagi 💙</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" style="display:none;">
+  <div class="box">
+    <h1>I Love You sayangg💙</h1>
+    <p id="text2"></p>
+  </div>
+<img id="photo" src="https://i.imgur.com/3fGkSlR.jpg">
+</div>
+
+<!-- STEP 3 -->
+<div id="step3" class="center" style="display:none;">
+  <button onclick="playVideo()">Klik lagi 💙</button>
+</div>
+
+<!-- VIDEO -->
+<div id="videoBox" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  background: rgba(0,0,0,0.8);
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+">
+  <video id="myVideo" style="
+    max-width:90vw;
+    max-height:70vh;
+    border-radius:20px;
+  " controls>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- NOTE AKHIR -->
+<div id="lastNote" class="box" style="display:none;">
+  <h2>Pesan terakhir buat kamu 💙</h2>
+  <p>I love you more than anything 💙 Aku bener-bener ga nyangka bisa punya kamu sampai sekarang 💙</p>
+</div>
+
+<!-- AUDIO -->
+<audio id="music1" loop preload="auto">
+  <source src="happy.mp3">
+</audio>
+
+<audio id="music2" loop preload="auto">
+  <source src="lagu.mp3">
+</audio>
+
+<script>
+const music1 = document.getElementById("music1");
+const music2 = document.getElementById("music2");
+
+const message = `Selamat Ulang Tahun Yaa Sayang 🎂💙
+
+Hari ini kamu genap 18 tahun ✨
+Semoga panjang umur,sehat selalu,
+dan semua impian kamu tercapai 💫
+Terima kasih sudah hadir di hidup aku ❤️
+dan selalu nemenin hari-hari aku 💖`;
+
+const message2 = `Aku mungkin bukan orang yang sempurna,
+tapi aku selalu berusaha jadi yang terbaik buat kamu 💙
+Terima kasih sudah bertahan sejauh ini,
+nemenin aku di setiap keadaan,
+dan selalu ada saat aku butuh ❤️
+Aku harap ini bukan cuma tentang hari ini,
+tapi tentang kita yang bisa terus bareng
+sampai waktu yang panjang nanti 💖`;
+
+let i = 0;
+let j = 0;
+let isTransitioning = false; // 🔥 prevent multiple clicks
+
+// FADE OUT FUNCTION
+function fadeOut(audio, callback) {
+  let vol = audio.volume || 1;
+  let fade = setInterval(() => {
+    if (vol > 0) {
+      vol -= 0.05;
+      audio.volume = Math.max(vol, 0);
+    } else {
+      clearInterval(fade);
+      audio.pause();
+      audio.currentTime = 0; // reset to start
+      if (callback) callback();
+    }
+  }, 50);
+}
+
+// FADE IN FUNCTION
+function fadeIn(audio, callback) {
+  audio.volume = 0;
+  audio.play();
+  let vol = 0;
+  let fade = setInterval(() => {
+    if (vol < 1) {
+      vol += 0.05;
+      audio.volume = Math.min(vol, 1);
+    } else {
+      clearInterval(fade);
+      if (callback) callback();
+    }
+  }, 50);
+}
+
+// START
+function start() {
+  if (isTransitioning) return;
+  
+  document.getElementById("step1").style.display = "none";
+  document.getElementById("ucapan").style.display = "block";
+
+  // Play happy birthday with fade in
+  fadeIn(music1, () => {
+    // Fade in selesai, mulai typing
+    typing();
+  });
+
+  setInterval(createFall, 400);
+}
+
+// TYPING
+function typing() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typing, 35);
+  } else {
+    setTimeout(() => {
+      const ucapan = document.getElementById("ucapan");
+      ucapan.style.opacity = "0";
+      setTimeout(() => {
+        ucapan.style.display = "none";
+        document.getElementById("step2").style.display = "block";
+      }, 1000);
+    }, 2000); // kasih waktu lebih lama buat baca
+  }
+}
+
+// TYPING KEDUA
+function typing2() {
+  if (j < message2.length) {
+    document.getElementById("text2").innerHTML += message2.charAt(j);
+    j++;
+    setTimeout(typing2, 35);
+  } else {
+    
+    setTimeout(() => {
+
+      const finalBox = document.getElementById("final");
+
+      // 🔥 TARO DI SINI
+      finalBox.style.opacity = "0";
+      finalBox.style.transform = "scale(0.9)";
+
+      setTimeout(() => {
+        finalBox.style.display = "none";
+
+        setTimeout(() => {
+          document.getElementById("step3").style.display = "block";
+        }, 300);
+
+      }, 1000);
+
+    }, 3000);
+  }
+}
+
+// NEXT - 🔥 INI YANG PENTING
+function next() {
+  if (isTransitioning) return;
+  isTransitioning = true;
+  
+  document.getElementById("step2").style.display = "none";
+  document.getElementById("final").style.display = "block";
+
+  fadeOut(music1, () => {
+    fadeIn(music2, () => {
+      typing2();
+
+      setTimeout(() => {
+        document.getElementById("photo").style.opacity = "1";
+      }, 500);
+
+      // ❗ PENTING: buka kunci lagi setelah mulai
+      setTimeout(() => {
+        isTransitioning = false;
+      }, 1000);
+    });
+  });
+}
+      // Bunga jatuh
+      for (let k = 0; k < 20; k++) {
+        setTimeout(createFall, k * 100);
+      }
+      
+      // Alert di akhir
+      
+// BUNGA
+function createFall() {
+  const el = document.createElement("div");
+  el.classList.add("fall");
+
+  const items = ["💖","🌸","💙","🌹","✨"];
+  el.innerHTML = items[Math.floor(Math.random()*items.length)];
+
+  el.style.left = Math.random()*window.innerWidth+"px";
+  el.style.animationDuration = (Math.random()*4+4)+"s";
+
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6000);
+}
+
+const music3 = document.getElementById("music3"); // kalau pakai
+
+function playVideo() {
+  if (isTransitioning) return;
+  isTransitioning = true;
+
+  document.getElementById("step3").style.display = "none";
+  const videoBox = document.getElementById("videoBox");
+videoBox.style.display = "flex";
+
+  // stop music2
+  fadeOut(music2, () => {
+    
+    // kalau mau musik ke-3
+    // fadeIn(music3);
+
+    const vid = document.getElementById("myVideo");
+    vid.play();
+
+    // setelah video selesai
+    vid.onended = () => {
+      document.getElementById("videoBox").style.display = "none";
+      document.getElementById("lastNote").style.display = "block";
+
+      // bunga lagi biar dramatis
+      for (let i = 0; i < 20; i++) {
+        setTimeout(createFall, i * 100);
+      }
+
+      isTransitioning = false;
+    };
+  });
+}
+</script>
+
+</body>
+</html>
